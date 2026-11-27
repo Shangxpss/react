@@ -5,8 +5,10 @@ import { transformFromAstSync } from '@babel/core'
 import flow from '@babel/preset-flow'
 import hermesParser from 'hermes-parser'
 
-const ROOT = __dirname
-const P = (...p: string[]) => path.resolve(ROOT, 'packages', ...p).replace(/\\/g, '/')
+// This playground lives in <react-repo>/my-code, so the React source it runs
+// against is one level up.
+const REPO_ROOT = path.resolve(__dirname, '..')
+const P = (...p: string[]) => path.resolve(REPO_ROOT, 'packages', ...p).replace(/\\/g, '/')
 
 // ============================================================================
 // WHY THIS CONFIG EXISTS
@@ -171,7 +173,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3000,
       // open: true,
-      fs: { allow: [ROOT] },
+      fs: { allow: [REPO_ROOT] },
     },
   }
 })
